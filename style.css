@@ -1,0 +1,518 @@
+/* =======================================
+   RESET
+======================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #F4F7FB;
+    color: #1E293B;
+}
+
+/* =======================================
+   HEADER
+======================================= */
+.header {
+    width: 100%;
+    background: #1D4ED8;
+    color: #FFF;
+    padding: 2% 0;
+    box-shadow: 0 .4rem 1rem rgba(0, 0, 0, .15);
+}
+
+.header-contenido {
+    width: 95%;
+    margin: auto;
+}
+
+.header h1 {
+    font-size: 2rem;
+    margin-bottom: .5%;
+}
+
+.header p {
+    opacity: .9;
+}
+
+/* =======================================
+   CONTENEDOR
+======================================= */
+.contenedor {
+    width: 95%;
+    margin: 2% 0;
+}
+
+/* =======================================
+   TARJETAS
+======================================= */
+.card {
+    width: 100%;
+    background: #FFF;
+    border-radius: 12px;
+    box-shadow: 0 .2rem .8rem rgba(0, 0, 0, .08);
+    margin-bottom: 2%;
+    overflow: hidden;
+}
+
+.card-header {
+    width: 100%;
+    background: #F8FAFC;
+    padding: 1.2%;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+}
+
+.card-body {
+    padding: 1.5%;
+}
+
+/* =======================================
+   TARJETAS EVENTOS
+======================================= */
+.tarjetas-eventos {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 2%;
+    margin-bottom: 2%;
+}
+
+.tarjetas-eventos .card {
+    width: 32%;
+}
+
+.evento-item {
+    padding: 2%;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.evento-item:last-child {
+    border-bottom: none;
+}
+
+.evento-fecha{
+    font-weight:bold;
+    color:#1D4ED8;
+    margin-bottom:1%;
+}
+
+.evento-texto{
+    font-size:.95rem;
+}
+
+.sin-datos {
+    color: #64748B;
+    font-style: italic;
+}
+
+/* =======================================
+   FORMULARIO
+======================================= */
+.formulario-card {
+    width: 100%;
+}
+
+.grupo-formulario {
+    width: 100%;
+    margin-bottom: 1.5%;
+}
+
+.grupo-formulario label {
+    display: block;
+    margin-bottom: .5%;
+    font-weight: 600;
+}
+
+.grupo-formulario input {
+    width: 100%;
+    padding: .9%;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    outline: none;
+    transition: .3s;
+}
+
+.grupo-formulario input:focus {
+    border-color: #2563EB;
+    box-shadow: 0 0 0 .15rem rgba(37, 99, 235, .2);
+}
+
+/* =======================================
+   BOTONES
+======================================= */
+.botones-formulario {
+    width: 100%;
+    display: flex;
+    gap: 1%;
+    margin-top: 1%;
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: .8% 1.5%;
+    transition: .3s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+.btn-guardar {
+    background: #2563EB;
+    color: #FFF;
+}
+
+.btn-cancelar {
+    background: #64748B;
+    color: #FFF;
+}
+
+.btn-editar{
+    background:#0EA5E9;
+    color:white;
+}
+
+.btn-eliminar {
+    background: #DC2626;
+    color: #FFF;
+}
+
+/* =======================================
+   EXPORTAR / IMPORTAR
+======================================= */
+.acciones-respaldo {
+    display: flex;
+    gap: 1%;
+}
+
+.btn-exportar {
+    background: #2563EB;
+    color: #FFF;
+}
+
+.btn-importar {
+    background: #0891B2;
+    color: #FFF;
+}
+
+/* =======================================
+   BUSCADOR
+======================================= */
+.buscador {
+    width: 100%;
+    padding: 1%;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    outline: none;
+}
+
+.buscador:focus {
+    border-color: #2563EB;
+}
+
+/* =======================================
+   TABLA
+======================================= */
+.tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: #1D4ED8;
+    color: #FFF;
+}
+
+th {
+    padding: 1%;
+    text-align: left;
+}
+
+td {
+    padding: 1%;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+tbody tr:hover {
+    background: #F8FAFC;
+}
+
+.sin-registros {
+    text-align: center;
+    color: #64748B;
+    padding: 2%;
+}
+
+/* =======================================
+   FILAS DESTACADAS
+======================================= */
+.proximo-evento {
+    background: #FFF7D6;
+    border-left: .4rem solid #F59E0B;
+}
+
+/* =======================================
+   ACCIONES
+======================================= */
+
+.acciones{
+    display:flex;
+    gap:5%;
+}
+
+.acciones button{
+    padding:6% 12%;
+}
+
+/* =======================================
+   MODAL
+======================================= */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .55);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px);
+    z-index: 1000;
+}
+
+.modal-activo {
+    display: flex;
+}
+
+.modal-contenido {
+    width: 35%;
+    background: #FFF;
+    border-radius: 12px;
+    overflow: hidden;
+    animation: modalEntrada .2s ease;
+}
+
+.modal-header {
+    background: #DC2626;
+    color: #FFF;
+    padding: 3%;
+}
+
+.modal-body {
+    padding: 5%;
+    text-align: center;
+}
+
+.modal-body p {
+    margin-bottom: 4%;
+}
+
+.modal-body h3 {
+    color: #DC2626;
+}
+
+.modal-footer {
+    padding: 3%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2%;
+}
+
+/* =======================================
+   TOAST
+======================================= */
+.toast-container {
+    position: fixed;
+    top: 2%;
+    right: 2%;
+    width: 25%;
+    z-index: 2000;
+}
+
+.toast {
+    width: 100%;
+    background: #16A34A;
+    color: #FFF;
+    padding: 4%;
+    border-radius: 10px;
+    margin-bottom: 3%;
+    box-shadow: 0 .3rem .8rem rgba(0, 0, 0, .2);
+    animation: toastEntrada .3s ease;
+}
+
+/* =======================================
+   TOAST SUCCESS
+======================================= */
+.toast-success {
+    background: #16A34A;
+    color: #FFF;
+}
+
+/* =======================================
+   TOAST WARNING
+======================================= */
+.toast-warning {
+    background: #F59E0B;
+    color: #FFF;
+}
+
+/* =======================================
+   TOAST ERROR
+======================================= */
+.toast-error {
+    background: #DC2626;
+    color: #FFF;
+}
+
+/* =======================================
+   LOADER
+======================================= */
+.loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, .7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+.spinner {
+    width: 4rem;
+    height: 4rem;
+    border: .4rem solid #E5E7EB;
+    border-top: .4rem solid #2563EB;
+    border-radius: 50%;
+    animation: girar 1s linear infinite;
+}
+
+/* =======================================
+   UTILIDADES
+======================================= */
+.oculto {
+    display: none !important;
+}
+
+/* =======================================
+   ANIMACIONES
+======================================= */
+@keyframes girar {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes modalEntrada{
+    from{ opacity:0; transform:scale(.95); }
+    to{ opacity:1; transform:scale(1); }
+}
+
+@keyframes toastEntrada{
+    from{ opacity:0; transform:translateX(30%); }
+    to{ opacity:1; transform:translateX(0); }
+}
+
+/* =======================================
+   TABLET
+======================================= */
+
+@media(max-width: 992px){
+    .tarjetas-eventos{
+        flex-wrap:wrap;
+    }
+
+    .tarjetas-eventos .card{
+        width:100%;
+    }
+
+    .modal-contenido{
+        width:60%;
+    }
+
+    .toast-container{
+        width:40%;
+    }
+}
+
+/* =======================================
+   MÓVIL
+======================================= */
+
+@media(max-width: 768px){
+    .contenedor{
+        width:98%;
+    }
+
+    .header{
+        padding:5% 0;
+    }
+
+    .header h1{
+        font-size:1.5rem;
+    }
+
+    .card-header{
+        padding:3%;
+    }
+
+    .card-body{
+        padding:3%;
+    }
+
+    .grupo-formulario input{
+        padding:3%;
+    }
+
+    .buscador{
+        padding:3%;
+    }
+
+    .botones-formulario{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+        padding:3%;
+    }
+
+    .modal-contenido{
+        width:90%;
+    }
+
+    .toast-container{
+        width:90%;
+        right:5%;
+    }
+
+    th, td{
+        padding:3%;
+        font-size:.9rem;
+    }
+}

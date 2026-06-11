@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1D4ED8">
+    <title>Cumpleaños y Aniversarios Sacerdotales</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- ===================================== -->
+    <!-- CABECERA                               -->
+    <!-- ===================================== -->
+    <header class="header">
+        <div class="header-contenido">
+            <h1>Cumpleaños y Aniversarios Sacerdotales</h1>
+            <p>Registro Diocesano de Sacerdotes</p>
+        </div>
+    </header>
+
+    <!-- ===================================== -->
+    <!-- CONTENEDOR PRINCIPAL                   -->
+    <!-- ===================================== -->
+    <main class="contenedor">
+        <!-- ============================= -->
+        <!-- TARJETAS RESUMEN              -->
+        <!-- ============================= -->
+        <section class="tarjetas-eventos">
+            <!-- Próximos Eventos -->
+
+            <article class="card">
+                <div class="card-header">
+                    <h2>📅 Próximos Eventos</h2>
+                </div>
+                <div id="proximosEventos" class="card-body">
+                    <p class="sin-datos">No hay eventos próximos.</p>
+                </div>
+            </article>
+
+            <!-- Cumpleaños -->
+            <article class="card">
+                <div class="card-header">
+                    <h2>🎂 Cumpleaños esta Semana</h2>
+                </div>
+                <div id="cumpleSemana" class="card-body">
+                    <p class="sin-datos">Sin registros.</p>
+                </div>
+            </article>
+
+            <!-- Aniversarios -->
+            <article class="card">
+                <div class="card-header">
+                    <h2>✝️ Aniversarios esta Semana</h2>
+                </div>
+                <div id="aniversariosSemana" class="card-body">
+                    <p class="sin-datos">Sin registros.</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- ============================= -->
+        <!-- FORMULARIO                    -->
+        <!-- ============================= -->
+        <section class="card formulario-card">
+            <div class="card-header">
+                <h2 id="tituloFormulario">Nuevo Registro</h2>
+            </div>
+            <div class="card-body">
+                <form id="formSacerdote">
+                    <input type="hidden" id="sacerdoteId">
+                    <!-- Nombre -->
+                    <div class="grupo-formulario">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" placeholder="Ingrese nombre..." required>
+                    </div>
+
+                    <!-- Fecha nacimiento -->
+                    <div class="grupo-formulario">
+                        <label for="fechaNacimiento">Fecha de Nacimiento *</label>
+                        <input type="date" id="fechaNacimiento" required>
+                    </div>
+
+                    <!-- Fecha ordenación -->
+                    <div class="grupo-formulario">
+                        <label for="fechaOrdenacion">Fecha de Ordenación *</label>
+                        <input type="date" id="fechaOrdenacion" required>
+                    </div>
+
+                    <!-- Botones -->
+                    <div class="botones-formulario">
+                        <button type="submit" id="btnGuardar" class="btn btn-guardar">Guardar</button>
+                        <button type="button" id="btnCancelar" class="btn btn-cancelar oculto">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- EXPORTAR / IMPORTAR           -->
+        <!-- ============================= -->
+        <section class="card">
+            <div class="card-header">
+                <h2>Respaldo de Datos</h2>
+            </div>
+            <div class="card-body">
+                <div class="acciones-respaldo">
+                    <button id="btnExportar" class="btn btn-exportar">💾 Exportar Registros</button>
+                    <button id="btnImportar" class="btn btn-importar">📂 Importar Registros</button>
+                    <input type="file" id="archivoImportacion" accept=".json" class="oculto">
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- BUSCADOR                      -->
+        <!-- ============================= -->
+        <section class="card buscador-card">
+            <div class="card-header">
+                <h2>🔍 Buscar Sacerdote</h2>
+            </div>
+            <div class="card-body">
+                <input type="text" id="buscador" class="buscador" placeholder="Escriba un nombre...">
+            </div>
+        </section>
+
+        <!-- ============================= -->
+        <!-- TABLA                         -->
+        <!-- ============================= -->
+        <section class="card tabla-card">
+            <div class="card-header">
+                <h2>Registros</h2>
+            </div>
+            <div class="card-body">
+                <div class="tabla-responsive">
+                    <table id="tablaSacerdotes">
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Nacimiento</th>
+                                <th>Edad</th>
+                                <th>Ordenación</th>
+                                <th>Años Sac.</th>
+                                <th>Próximo Evento</th>
+                                <th>Próxima Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaBody">
+                            <tr>
+                                <td colspan="8" class="sin-registros">No existen registros.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================== -->
+    <!-- MODAL ELIMINAR                        -->
+    <!-- ===================================== -->
+    <div id="modalEliminar" class="modal">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2>Eliminar Registro</h2>
+            </div>
+            <div class="modal-body">
+                <p>¿Está seguro que desea eliminar el siguiente registro?</p>
+                <h3 id="nombreEliminar">Nombre Sacerdote</h3>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCerrarModal" class="btn btn-cancelar">Cancelar</button>
+                <button id="btnConfirmarEliminar" class="btn btn-eliminar">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- TOAST                                 -->
+    <!-- ===================================== -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- ===================================== -->
+    <!-- LOADER OPCIONAL                       -->
+    <!-- ===================================== -->
+    <div id="loader" class="loader oculto">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- ===================================== -->
+    <!-- TEMPLATE EVENTOS                      -->
+    <!-- ===================================== -->
+    <template id="templateEvento">
+        <div class="evento-item">
+            <div class="evento-fecha"></div>
+            <div class="evento-texto"></div>
+        </div>
+    </template>
+
+    <!-- ===================================== -->
+    <!-- TEMPLATE TOAST                        -->
+    <!-- ===================================== -->
+    <template id="templateToast">
+        <div class="toast">
+            <span class="toast-mensaje">mundo</span>
+        </div>
+    </template>
+
+    <script src="./app.js"></script>
+</body>
+</html>
